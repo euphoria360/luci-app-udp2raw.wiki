@@ -1,5 +1,13 @@
 A precise compilation tutorial for [luci-app-udp2raw](https://github.com/euphoria360/luci-app-udp2raw) and [openwrt-udp2raw](https://github.com/euphoria360/openwrt-udp2raw)
 
+# Prerequisites
+In order to do these steps you need to have these packages installed: **build-essential**, **libncurses-dev**
+
+For example in **Debian**, you can install them by running:
+```
+apt-get install build-essential libncurses-dev
+```
+
 # Steps
 ## 1. Download OpenWRT SDK
 1. Go to [OpenWRT Downloads Section](https://downloads.openwrt.org/)
@@ -32,7 +40,12 @@ sudo make install
 ```
 
 ## 5. Deployment of SDK
-Go back to the root directory of the SDK, run it `make menuconfig`, and exit without changing anything.
+Go back to the root directory of the SDK, run it 
+```
+cd ../../../../
+make menuconfig
+```
+and exit without changing anything.
 
 ## 6. Compile
 In the SDK root directory, run:
@@ -49,6 +62,14 @@ find ./ -name "*.ipk"
 
 For x86 platforms, the generated files are in:
 ```
-./bin/packages/i386_pentium4/base/udp2raw-tunnel_20180111.1-1_i386_pentium4.ipk
-./bin/packages/i386_pentium4/base/luci-app-udp2raw_1.0.0-3_all.ipk
+./bin/packages/arm_cortex-a7_neon-vfpv4/base/luci-app-udp2raw_1.0.1-4_all.ipk
+./bin/packages/arm_cortex-a7_neon-vfpv4/base/udp2raw-tunnel_20230206.0-1_arm_cortex-a7_neon-vfpv4.ipk
+
+```
+
+## 8. Installing the packages
+Transfer the packages to your router, first install udp2raw-tunnel and then luci-app-udp2raw.
+```
+opkg install udp2raw-tunnel_20230206.0-1_arm_cortex-a7_neon-vfpv4.ipk
+opkg install luci-app-udp2raw_1.0.1-4_all.ipk
 ```
