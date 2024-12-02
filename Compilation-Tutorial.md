@@ -2,8 +2,12 @@ A precise compilation tutorial for [luci-app-udp2raw](https://github.com/euphori
 
 # Steps
 ## 1. Download OpenWRT SDK
-Go to [OpenWRT Downloads Section](https://downloads.openwrt.org/) and download the **OpenWRT SDK** based on your router's CPU model, OpenWRT version, and other information.
-  
+1. Go to [OpenWRT Downloads Section](https://downloads.openwrt.org/)
+2. Choose the **release** you installed on your router.
+3. Choose your **CPU target**. Mine is **sunxi**. You can see what is yours from [here](https://openwrt.org/toh/views/toh_fwdownload) and choosing your router.
+4. Choose your **CPU Subtarget**. Mine is **cortexa7**. You can see what is yours from [here](https://openwrt.org/toh/views/toh_fwdownload) and choosing your router.
+1. Then at the bottom of the page there is **Supplementary Files** section. In there, you can find the openwrt-sdk for your router cpu architecture
+
 For example, to run **OpenWRT 23.05.05** on **Banana Pi M1**, you need to download [openwrt-sdk-23.05.5-sunxi-cortexa7_gcc-12.3.0_musl_eabi.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/23.05.5/targets/sunxi/cortexa7/openwrt-sdk-23.05.5-sunxi-cortexa7_gcc-12.3.0_musl_eabi.Linux-x86_64.tar.xz)
 
 ## 2. extract it
